@@ -149,9 +149,10 @@ def solve_steiner_tree(
     undirected graphs it is an additional required vertex.
 
     Returns sorted original edge indices and the native solver result,
-    or an empty array and ``None`` for a single required vertex. The returned
-    tree retains only the edges needed to connect the required vertices from
-    the solver's selected subgraph. The native result retains that subgraph.
+    or an empty array and ``None`` for a single required vertex. The CORNETO
+    model constrains its selected edges to a rooted tree. With SteinerPy, the
+    returned tree uses the edges needed to connect the required vertices from
+    the native result's selected subgraph.
     ``solver_kwargs`` go to the selected engine; ``backend`` is CORNETO-only.
     """
     if engine not in ("corneto", "steinerpy"):
@@ -201,6 +202,7 @@ def solve_steiner_tree(
 
     if engine == "corneto":
         method = SteinerTreeFlow(root_vertex=root, disable_structured_sparsity=True, backend=backend)
+        method._max_parents = {vertex: 0 if vertex == root else 1 for vertex in graph.V}
         result = method.build(graph, terminals=terminals, edge_costs=costs)
         result.solve(solver=solver, **(solver_kwargs or {}))
         values = result.expr.with_flow.value

@@ -72,6 +72,31 @@ def test_steiner_helper_returns_a_tree_when_zero_cost_edges_form_a_cycle(engine_
 
 
 @pytest.mark.parametrize("edge_type", [EdgeType.UNDIRECTED, EdgeType.DIRECTED])
+def test_corneto_steiner_model_forbids_two_parents(edge_type):
+    graph = Graph()
+    first_edge_into_d = ("D", "B") if edge_type == EdgeType.UNDIRECTED else ("B", "D")
+    for source, target in [("A", "B"), ("A", "C"), first_edge_into_d, ("C", "D")]:
+        graph.add_edge(source, target, type=edge_type)
+
+    indices, result = solve_steiner_tree(
+        graph,
+        terminals=["B", "C", "D"],
+        root_vertex="A",
+        edge_costs=dict.fromkeys(range(4), 0),
+        solver="SCIPY",
+        backend=CvxpyBackend(),
+    )
+
+    support = result.expr.with_flow
+    np.testing.assert_array_equal(np.flatnonzero(support.value > 0.5), indices)
+    assert len(indices) == 3
+
+    # Force both paths into D to test the model independently of solver tie-breaking.
+    result += support == np.ones(support.shape)
+    assert result.solve(solver="SCIPY").status == "infeasible"
+
+
+@pytest.mark.parametrize("edge_type", [EdgeType.UNDIRECTED, EdgeType.DIRECTED])
 def test_steiner_helper_single_terminal_still_connects_a_distinct_root(engine_options, edge_type):
     graph = _graph(edge_type)
     indices, result = solve_steiner_tree(graph, terminals=["D"], root_vertex="A", **engine_options)

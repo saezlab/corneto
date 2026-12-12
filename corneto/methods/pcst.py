@@ -75,6 +75,7 @@ class PrizeCollectingSteinerTree(FlowMethod):
         self._candidate_vertices_per_sample: List[Tuple[Any, ...]] = []
         self._biological_graph: Optional[BaseGraph] = None
         self._biological_num_edges = 0
+        self._max_parents: Optional[Dict[Any, int]] = None
 
         # Internal storage for per-sample values.
         self._max_flow: Optional[float] = None
@@ -356,18 +357,21 @@ class PrizeCollectingSteinerTree(FlowMethod):
 
         if self.strict_acyclic:
             assert self._biological_graph is not None
+            parent_limits = {} if self._max_parents is None else {"max_parents": self._max_parents}
             if "with_flow_negative" in flow_problem.expr:
                 self.backend.Acyclic(
                     self._biological_graph,
                     flow_problem,
                     indicator_positive_var_name="with_flow_positive",
                     indicator_negative_var_name="with_flow_negative",
+                    **parent_limits,
                 )
             else:
                 self.backend.Acyclic(
                     self._biological_graph,
                     flow_problem,
                     indicator_positive_var_name="with_flow",
+                    **parent_limits,
                 )
 
         for i, sample_data in enumerate(data.samples.values()):
