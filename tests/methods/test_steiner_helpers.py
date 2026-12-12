@@ -59,12 +59,34 @@ def test_steiner_helper_defaults_to_unit_costs_and_ignores_weight_attributes(eng
     np.testing.assert_array_equal(indices, [4])
 
 
+def test_steiner_helper_returns_a_tree_when_zero_cost_edges_form_a_cycle(engine_options):
+    graph = Graph()
+    for source, target in [("A", "B"), ("A", "C"), ("B", "D"), ("C", "D")]:
+        graph.add_edge(source, target, type=EdgeType.UNDIRECTED)
+    terminals = ["A", "B", "C", "D"]
+
+    indices, _ = solve_steiner_tree(graph, terminals=terminals, edge_costs=dict.fromkeys(range(4), 0), **engine_options)
+
+    assert len(indices) == len(terminals) - 1
+    assert set(graph.edge_subgraph(indices).bfs(["A"])) == set(terminals)
+
+
 @pytest.mark.parametrize("edge_type", [EdgeType.UNDIRECTED, EdgeType.DIRECTED])
 def test_steiner_helper_single_terminal_still_connects_a_distinct_root(engine_options, edge_type):
     graph = _graph(edge_type)
     indices, result = solve_steiner_tree(graph, terminals=["D"], root_vertex="A", **engine_options)
     np.testing.assert_array_equal(indices, [4])
     assert result is not None
+
+
+def test_steiner_helper_accepts_tuple_vertex_labels(engine_options):
+    graph = Graph()
+    root, terminal = ("A", 1), ("B", 2)
+    graph.add_edge([root], [terminal], type=EdgeType.DIRECTED)
+
+    indices, _ = solve_steiner_tree(graph, terminals=[terminal], root_vertex=root, **engine_options)
+
+    np.testing.assert_array_equal(indices, [0])
 
 
 @pytest.mark.parametrize("engine", ["corneto", "steinerpy"])

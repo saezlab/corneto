@@ -1,5 +1,6 @@
 """Steiner tree optimization."""
 
+from collections import defaultdict, deque
 from collections.abc import Mapping
 from typing import Any, List, Literal, Optional, Union
 
@@ -109,6 +110,27 @@ class SteinerTreeFlow(PrizeCollectingSteinerTree):
         return self.build_from_data(graph, data_from_features(features_by_condition))
 
 
+def _steiner_parents(graph, edge_indices, root, *, directed):
+    """Record one root path per reachable vertex using the given edges."""
+    adjacency = defaultdict(list)
+    for index in edge_indices:
+        source, target = graph.get_edge(index)
+        u, v = next(iter(source)), next(iter(target))
+        adjacency[u].append((v, index))
+        if not directed:
+            adjacency[v].append((u, index))
+
+    parents = {root: None}
+    pending = deque([root])
+    while pending:
+        vertex = pending.popleft()
+        for neighbor, index in adjacency[vertex]:
+            if neighbor not in parents:
+                parents[neighbor] = (vertex, index)
+                pending.append(neighbor)
+    return parents
+
+
 def solve_steiner_tree(
     graph,
     *,
@@ -127,7 +149,9 @@ def solve_steiner_tree(
     undirected graphs it is an additional required vertex.
 
     Returns sorted original edge indices and the native solver result,
-    or an empty array and ``None`` for a single required vertex.
+    or an empty array and ``None`` for a single required vertex. The returned
+    tree retains only the edges needed to connect the required vertices from
+    the solver's selected subgraph. The native result retains that subgraph.
     ``solver_kwargs`` go to the selected engine; ``backend`` is CORNETO-only.
     """
     if engine not in ("corneto", "steinerpy"):
@@ -170,10 +194,10 @@ def solve_steiner_tree(
         raise ValueError(f"Root vertex {root!r} is not present in the graph.")
     if root not in terminals:
         terminals.append(root)
-    if not set(terminals).issubset(graph.bfs([root])):
-        raise ValueError("No solution found: terminals are unreachable from the root.")
     if len(terminals) == 1:
         return np.array([], dtype=int), None
+    if not set(terminals).issubset(_steiner_parents(graph, range(graph.num_edges), root, directed=directed)):
+        raise ValueError("No solution found: terminals are unreachable from the root.")
 
     if engine == "corneto":
         method = SteinerTreeFlow(root_vertex=root, disable_structured_sparsity=True, backend=backend)
@@ -200,10 +224,16 @@ def solve_steiner_tree(
         result = problem.get_solution(solver="highs" if solver is None else solver, **(solver_kwargs or {}))
         if not np.isfinite(result.objective):
             raise ValueError("No solution found.")
-        selected = np.array(
-            sorted(edge_indices[(u, v) if directed else frozenset((u, v))] for u, v in result.edges),
-            dtype=int,
-        )
-    if not set(terminals).issubset(graph.edge_subgraph(selected).bfs([root])):
+        selected = sorted(edge_indices[(u, v) if directed else frozenset((u, v))] for u, v in result.edges)
+
+    parents = _steiner_parents(graph, selected, root, directed=directed)
+    if not set(terminals).issubset(parents):
         raise ValueError("No solution found: selected edges do not connect all terminals from the root.")
-    return selected, result
+    tree_edges = set()
+    for vertex in terminals:
+        while vertex != root:
+            vertex, index = parents[vertex]
+            if index in tree_edges:
+                break
+            tree_edges.add(index)
+    return np.array(sorted(tree_edges), dtype=int), result
