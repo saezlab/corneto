@@ -1,5 +1,8 @@
 # Network methods
 
+See the [SteinerPy interoperability guide](../interoperability/steinerpy.md) for
+solving Steiner trees with the optional SteinerPy engine.
+
 ```{toctree}
 :maxdepth: 3
 

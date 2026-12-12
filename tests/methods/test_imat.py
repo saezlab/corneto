@@ -488,8 +488,10 @@ def test_multi_sample_imat_mixed_expression_no_biomass(metabolic_network, backen
     tpi_flux_s1 = problem.expr.flow[tpi_rid, 0].value
     biomass_flux_s1 = problem.expr.flow[bid, 0].value
 
-    assert abs(pgi_flux_s1) > 0.01  # PGI should be active with large positive value
-    assert np.isclose(tpi_flux_s1, 0.0, atol=1e-6), f"TPI flux should be 0 with large penalty: {tpi_flux_s1}"
+    # Activity includes the threshold itself, within solver feasibility tolerance.
+    flux_atol = 1e-6
+    assert abs(pgi_flux_s1) >= imat.eps - flux_atol
+    assert np.isclose(tpi_flux_s1, 0.0, atol=flux_atol), f"TPI flux should be 0 with large penalty: {tpi_flux_s1}"
     # No biomass objective, so biomass flux should be 0
     assert biomass_flux_s1 >= 0.0  # Should be non-negative
 
@@ -499,8 +501,8 @@ def test_multi_sample_imat_mixed_expression_no_biomass(metabolic_network, backen
     tpi_flux_s2 = problem.expr.flow[tpi_rid, 1].value
     biomass_flux_s2 = problem.expr.flow[bid, 1].value
 
-    assert np.isclose(pgi_flux_s2, 0.0, atol=1e-6), f"PGI flux should be 0 with large penalty: {pgi_flux_s2}"
-    assert abs(tpi_flux_s2) > 0.01  # TPI should be active with large positive value
+    assert np.isclose(pgi_flux_s2, 0.0, atol=flux_atol), f"PGI flux should be 0 with large penalty: {pgi_flux_s2}"
+    assert abs(tpi_flux_s2) >= imat.eps - flux_atol
     # No biomass objective, so biomass flux should be 0
     assert biomass_flux_s2 >= 0.0  # Should be non-negative
 
