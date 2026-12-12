@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -35,10 +35,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=53e23fa6" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -65,8 +65,8 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'guide/causal/scm-simulation';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://corneto.org/switcher.json?ts=1794339390';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://corneto.org/switcher.json?ts=1797108869';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'stable';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
@@ -445,6 +445,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/decoupler.html">Decoupler: Ensemble of methods to infer biological activities</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/omnipath.html">Omnipath: intra- &amp; intercellular signaling knowledge</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/networkx.html">NetworkX: Network Analysis in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interoperability/steinerpy.html">SteinerPy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/annnet.html">AnnNet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/cvxpy.html">CVXPY: Convex optimization, for everyone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/picos.html">PICOS: A Python interface to conic optimization solvers</a></li>
@@ -517,9 +518,7 @@
 <h1>Introduction to structural equation models in CORNETO<a class="headerlink" href="#introduction-to-structural-equation-models-in-corneto" title="Link to this heading">#</a></h1>
 <p>A <strong>structural equation model (SEM)</strong> describes a system through one equation for each variable. Each equation expresses that variable as a function of its parent variables and a noise term representing variation not explained by those parents. For example,</p>
 <div class="math notranslate nohighlight">
-\[
-B = 2A + \varepsilon_B
-\]</div>
+\[B = 2A + \varepsilon_B\]</div>
 <p>describes a linear relationship between <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span>, with additional variation captured by <span class="math notranslate nohighlight">\(\varepsilon_B\)</span>. A directed graph records which variables appear as parents in each equation; the equations specify how those inputs determine the resulting values.</p>
 <p>A <strong>structural causal model (SCM)</strong> gives these equations a causal interpretation: they describe mechanisms through which variables influence one another. This interpretation allows us to represent interventions by changing a mechanism—for example, replacing the equation for <span class="math notranslate nohighlight">\(A\)</span> with a fixed value—and simulate the consequences for downstream variables. A SEM does not automatically have this causal meaning; it depends on the assumptions behind the model.</p>
 <p>CORNETO combines data with a <strong>prior knowledge network</strong> to fit structural equation models. <code class="docutils literal notranslate"><span class="pre">LinearDAGDiscovery</span></code> performs causal discovery by fitting a linear, acyclic structural causal model constrained by that network. It combines measurements with hard or shift intervention annotations to select relationships and estimate their coefficients. As with other causal discovery methods, recovering the underlying causal structure depends on the modeling assumptions and the information available in the data.</p>
@@ -619,7 +618,7 @@ B = 2A + \varepsilon_B
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/d09e6f613e60a60f59fdb11202103e3c675934d8209f4aa85c8c3909218273b6.svg" src="../../_images/d09e6f613e60a60f59fdb11202103e3c675934d8209f4aa85c8c3909218273b6.svg" />
+<img alt="../../_images/dd49dfd4c4736a7eeea75e346ab2114783d4f6d3404fdfe1b127ce0a667cd9aa.svg" src="../../_images/dd49dfd4c4736a7eeea75e346ab2114783d4f6d3404fdfe1b127ce0a667cd9aa.svg" />
 </div>
 </div>
 </section>
@@ -952,7 +951,7 @@ B = 2A + \varepsilon_B
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/9eaae64730eb3855c0b78e335d6490fdfd5f3227cd83fe6aac6250b43c25d1f8.svg" src="../../_images/9eaae64730eb3855c0b78e335d6490fdfd5f3227cd83fe6aac6250b43c25d1f8.svg" />
+<img alt="../../_images/3ec1a9603708cc38e06a93857239213ebfb0d5904f1e3fdd454afc8ba0e90a7b.svg" src="../../_images/3ec1a9603708cc38e06a93857239213ebfb0d5904f1e3fdd454afc8ba0e90a7b.svg" />
 </div>
 </div>
 </section>
@@ -1418,8 +1417,8 @@ Cannot convert arbitrary node interventions to LinearDAGDiscovery data; interven
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1445,7 +1444,7 @@ Cannot convert arbitrary node interventions to LinearDAGDiscovery data; interven
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

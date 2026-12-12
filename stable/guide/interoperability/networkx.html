@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -35,10 +35,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=53e23fa6" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -63,8 +63,8 @@
             </script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'guide/interoperability/networkx';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://corneto.org/switcher.json?ts=1794339390';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://corneto.org/switcher.json?ts=1797108869';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'stable';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
@@ -74,7 +74,7 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="AnnNet" href="annnet.html" />
+    <link rel="next" title="SteinerPy" href="steinerpy.html" />
     <link rel="prev" title="Omnipath: intra- &amp; intercellular signaling knowledge" href="omnipath.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -439,6 +439,7 @@
 <li class="toctree-l2"><a class="reference internal" href="decoupler.html">Decoupler: Ensemble of methods to infer biological activities</a></li>
 <li class="toctree-l2"><a class="reference internal" href="omnipath.html">Omnipath: intra- &amp; intercellular signaling knowledge</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">NetworkX: Network Analysis in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="steinerpy.html">SteinerPy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="annnet.html">AnnNet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cvxpy.html">CVXPY: Convex optimization, for everyone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="picos.html">PICOS: A Python interface to conic optimization solvers</a></li>
@@ -596,15 +597,14 @@ Node 1 to node 5: Path: [1, 2, 3, 4, 5] with total weight: 7
 </div>
 </div>
 </div>
-<p>Corneto automatically transforms the graph to a networkx graph when using the networkx API</p>
+<p>The converters preserve supported edges, isolated vertices, and shallow copies of the attribute dictionaries. Parallel edges select a NetworkX multigraph automatically. An explicit <code class="docutils literal notranslate"><span class="pre">graph_class=nx.Graph</span></code> projects edges to undirected form and raises an error if distinct edges would merge.</p>
+<p>The wrapper converts direct graph arguments, whether positional or keyword, for each call. NetworkX functions operate on the converted snapshot. For repeated calls or edits, convert once and use the NetworkX graph directly.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">corneto.contrib.networkx</span><span class="w"> </span><span class="kn">import</span> <span class="n">networkx</span> <span class="k">as</span> <span class="n">nxc</span>
 
-<span class="c1"># NOTE: everytime a corneto graph is passed to a networkx function, it is converted to a networkx graph</span>
-<span class="c1"># Think about converting first the graph to a networkx graph and then using networkx functions for better performance</span>
 <span class="n">shortest_paths</span> <span class="o">=</span> <span class="n">nxc</span><span class="o">.</span><span class="n">single_source_dijkstra_path</span><span class="p">(</span><span class="n">Gc</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">shortest_path_lengths</span> <span class="o">=</span> <span class="n">nxc</span><span class="o">.</span><span class="n">single_source_dijkstra_path_length</span><span class="p">(</span><span class="n">Gc</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">shortest_path_lengths</span> <span class="o">=</span> <span class="n">nxc</span><span class="o">.</span><span class="n">single_source_dijkstra_path_length</span><span class="p">(</span><span class="n">G</span><span class="o">=</span><span class="n">Gc</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
 <span class="c1"># Print the paths and their lengths</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Shortest paths from node 1:"</span><span class="p">)</span>
@@ -635,12 +635,13 @@ Node 1 to node 5: Path: [1, 2, 3, 4, 5] with total weight: 7
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/25dad3b2c5be1f1cff7e8ab23198a801ebaa30df366d4d32ff39bd56236ab5af.svg" src="../../_images/25dad3b2c5be1f1cff7e8ab23198a801ebaa30df366d4d32ff39bd56236ab5af.svg" />
+<img alt="../../_images/984c9d32f40596a8d64082d71989c0aa07986016295f665b74c1bb91fece8894.svg" src="../../_images/984c9d32f40596a8d64082d71989c0aa07986016295f665b74c1bb91fece8894.svg" />
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">G_nx</span> <span class="o">=</span> <span class="n">corneto_graph_to_networkx</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">skip_unsupported_edges</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Omit boundary edges and hyperedges as whole edges.</span>
+<span class="n">G_nx</span> <span class="o">=</span> <span class="n">corneto_graph_to_networkx</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">skip_unsupported_edges</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">G_nx</span><span class="o">.</span><span class="n">nodes</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -673,11 +674,11 @@ Node 1 to node 5: Path: [1, 2, 3, 4, 5] with total weight: 7
       </div>
     </a>
     <a class="right-next"
-       href="annnet.html"
+       href="steinerpy.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">AnnNet</p>
+        <p class="prev-next-title">SteinerPy</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -699,8 +700,8 @@ Node 1 to node 5: Path: [1, 2, 3, 4, 5] with total weight: 7
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -726,7 +727,7 @@ Node 1 to node 5: Path: [1, 2, 3, 4, 5] with total weight: 7
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

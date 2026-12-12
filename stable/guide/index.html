@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -35,10 +35,10 @@
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=53e23fa6" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -65,8 +65,8 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'guide/index';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://corneto.org/switcher.json?ts=1794339390';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://corneto.org/switcher.json?ts=1797108869';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'stable';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
@@ -441,6 +441,7 @@
 <li class="toctree-l2"><a class="reference internal" href="interoperability/decoupler.html">Decoupler: Ensemble of methods to infer biological activities</a></li>
 <li class="toctree-l2"><a class="reference internal" href="interoperability/omnipath.html">Omnipath: intra- &amp; intercellular signaling knowledge</a></li>
 <li class="toctree-l2"><a class="reference internal" href="interoperability/networkx.html">NetworkX: Network Analysis in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interoperability/steinerpy.html">SteinerPy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="interoperability/annnet.html">AnnNet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="interoperability/cvxpy.html">CVXPY: Convex optimization, for everyone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="interoperability/picos.html">PICOS: A Python interface to conic optimization solvers</a></li>
@@ -532,7 +533,7 @@
 <li class="toctree-l3"><a class="reference internal" href="intro/data.html#querying-measurements">Querying measurements</a></li>
 <li class="toctree-l3"><a class="reference internal" href="intro/data.html#copying-and-extending-data">Copying and extending data</a></li>
 <li class="toctree-l3"><a class="reference internal" href="intro/data.html#saving-and-loading-data">Saving and loading data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="intro/data.html#using-data-with-methods">Using data with methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="intro/data.html#guide-data-methods">Using data with methods</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="intro/plotting.html">Plotting</a><ul>
@@ -607,7 +608,7 @@
 <li class="toctree-l3"><a class="reference internal" href="causal/linear-dag-discovery.html#example-separating-the-akt-and-erk-branches-downstream-of-egfr">Example: separating the AKT and ERK branches downstream of EGFR</a></li>
 <li class="toctree-l3"><a class="reference internal" href="causal/linear-dag-discovery.html#fit-one-linear-dag-to-all-conditions">Fit one linear DAG to all conditions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="causal/linear-dag-discovery.html#which-pkn-edges-were-selected">Which PKN edges were selected?</a></li>
-<li class="toctree-l3"><a class="reference internal" href="causal/linear-dag-discovery.html#reuse-the-fitted-model-for-held-out-prediction">Reuse the fitted model for held-out prediction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="causal/linear-dag-discovery.html#linear-dag-prediction">Reuse the fitted model for held-out prediction</a></li>
 <li class="toctree-l3"><a class="reference internal" href="causal/linear-dag-discovery.html#inspect-the-in-sample-equation-reconstructions">Inspect the in-sample equation reconstructions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="causal/linear-dag-discovery.html#check-what-was-actually-fitted">Check what was actually fitted</a></li>
 <li class="toctree-l3"><a class="reference internal" href="causal/linear-dag-discovery.html#adapting-the-workflow-to-your-experiment">Adapting the workflow to your experiment</a></li>
@@ -725,6 +726,14 @@
 <li class="toctree-l2"><a class="reference internal" href="interoperability/decoupler.html">Decoupler: Ensemble of methods to infer biological activities</a></li>
 <li class="toctree-l2"><a class="reference internal" href="interoperability/omnipath.html">Omnipath: intra- &amp; intercellular signaling knowledge</a></li>
 <li class="toctree-l2"><a class="reference internal" href="interoperability/networkx.html">NetworkX: Network Analysis in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interoperability/steinerpy.html">SteinerPy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="interoperability/steinerpy.html#install-and-solve-a-weighted-tree">Install and solve a weighted tree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interoperability/steinerpy.html#solve-a-directed-tree">Solve a directed tree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interoperability/steinerpy.html#read-the-result-and-set-solver-options">Read the result and set solver options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interoperability/steinerpy.html#how-corneto-uses-steinerpy">How CORNETO uses SteinerPy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interoperability/steinerpy.html#citing-steinerpy">Citing SteinerPy</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="interoperability/annnet.html">AnnNet</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="interoperability/annnet.html#convert-a-corneto-graph">Convert a CORNETO graph</a></li>
 <li class="toctree-l3"><a class="reference internal" href="interoperability/annnet.html#scope-and-limitations">Scope and limitations</a></li>
@@ -784,8 +793,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -811,7 +820,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -35,10 +35,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=53e23fa6" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -65,8 +65,8 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'guide/metabolism/multicondition-imat';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://corneto.org/switcher.json?ts=1794339390';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://corneto.org/switcher.json?ts=1797108869';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'stable';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
@@ -445,6 +445,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/decoupler.html">Decoupler: Ensemble of methods to infer biological activities</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/omnipath.html">Omnipath: intra- &amp; intercellular signaling knowledge</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/networkx.html">NetworkX: Network Analysis in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interoperability/steinerpy.html">SteinerPy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/annnet.html">AnnNet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/cvxpy.html">CVXPY: Convex optimization, for everyone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/picos.html">PICOS: A Python interface to conic optimization solvers</a></li>
@@ -770,9 +771,7 @@
 <p>Before coupling conditions, compare their total evidence weight. Without scaling, a condition with more scored reactions or larger score magnitudes contributes more to the joint objective. The shared sparsity penalty can then overwhelm a weakly weighted condition, especially when zero flux is feasible.</p>
 <p><code class="docutils literal notranslate"><span class="pre">MultiSampleIMAT(scale=True)</span></code> applies L1 normalization independently within each condition:</p>
 <div class="math notranslate nohighlight">
-\[
-\widetilde{w}_{r,c} = 100\,\frac{w_{r,c}}{\sum_j |w_{j,c}|}.
-\]</div>
+\[\widetilde{w}_{r,c} = 100\,\frac{w_{r,c}}{\sum_j |w_{j,c}|}.\]</div>
 <p>The signs and relative weights within a condition are preserved, while the absolute weights sum to <code class="docutils literal notranslate"><span class="pre">100</span></code>. Each condition therefore has the same maximum expression-mismatch budget.</p>
 <p>The value <code class="docutils literal notranslate"><span class="pre">100</span></code> is not mathematically special: normalizing to <code class="docutils literal notranslate"><span class="pre">1</span></code> and dividing <code class="docutils literal notranslate"><span class="pre">lambda_reg</span></code> by <code class="docutils literal notranslate"><span class="pre">100</span></code> would define the same trade-off. A budget of <code class="docutils literal notranslate"><span class="pre">100</span></code> usually keeps individual objective coefficients closer to order one when tens or hundreds of reactions are scored, avoiding unnecessarily tiny coefficients in the MILP.</p>
 <p>Scaling and phenotype constraints solve different problems:</p>
@@ -1274,8 +1273,8 @@ Name: objective scale, dtype: float64
   <tbody>
     <tr>
       <th>independent inference, compared afterward</th>
-      <td>32</td>
-      <td>58</td>
+      <td>34</td>
+      <td>56</td>
     </tr>
     <tr>
       <th>one joint inference</th>
@@ -1448,7 +1447,7 @@ Name: objective scale, dtype: float64
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/f9ae6440e66d6a0f9e5af976485a6e9f533418d7aeb143f813346daf285c89b7.svg" src="../../_images/f9ae6440e66d6a0f9e5af976485a6e9f533418d7aeb143f813346daf285c89b7.svg" />
+<img alt="../../_images/ffb291e7bf6f3ec9a733c25f7a847ea7a263c17f3c43673bca88fbe137bf2793.svg" src="../../_images/ffb291e7bf6f3ec9a733c25f7a847ea7a263c17f3c43673bca88fbe137bf2793.svg" />
 </div>
 </div>
 </section>
@@ -1545,8 +1544,8 @@ Name: objective scale, dtype: float64
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1572,7 +1571,7 @@ Name: objective scale, dtype: float64
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

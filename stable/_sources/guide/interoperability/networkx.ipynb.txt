@@ -131,7 +131,9 @@
    "id": "1c1f0f81",
    "metadata": {},
    "source": [
-    "Corneto automatically transforms the graph to a networkx graph when using the networkx API"
+    "The converters preserve supported edges, isolated vertices, and shallow copies of the attribute dictionaries. Parallel edges select a NetworkX multigraph automatically. An explicit `graph_class=nx.Graph` projects edges to undirected form and raises an error if distinct edges would merge.\n",
+    "\n",
+    "The wrapper converts direct graph arguments, whether positional or keyword, for each call. NetworkX functions operate on the converted snapshot. For repeated calls or edits, convert once and use the NetworkX graph directly."
    ]
   },
   {
@@ -156,10 +158,8 @@
    "source": [
     "from corneto.contrib.networkx import networkx as nxc\n",
     "\n",
-    "# NOTE: everytime a corneto graph is passed to a networkx function, it is converted to a networkx graph\n",
-    "# Think about converting first the graph to a networkx graph and then using networkx functions for better performance\n",
     "shortest_paths = nxc.single_source_dijkstra_path(Gc, source=1)\n",
-    "shortest_path_lengths = nxc.single_source_dijkstra_path_length(Gc, source=1)\n",
+    "shortest_path_lengths = nxc.single_source_dijkstra_path_length(G=Gc, source=1)\n",
     "\n",
     "# Print the paths and their lengths\n",
     "print(\"Shortest paths from node 1:\")\n",
@@ -264,6 +264,7 @@
     }
    ],
    "source": [
+    "# Omit boundary edges and hyperedges as whole edges.\n",
     "G_nx = corneto_graph_to_networkx(G, skip_unsupported_edges=True)\n",
     "G_nx.nodes()"
    ]

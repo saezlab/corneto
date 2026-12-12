@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -35,10 +35,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=53e23fa6" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -63,8 +63,8 @@
             </script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'guide/metabolism/multicondition-sfba';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://corneto.org/switcher.json?ts=1794339390';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://corneto.org/switcher.json?ts=1797108869';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'stable';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
@@ -443,6 +443,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/decoupler.html">Decoupler: Ensemble of methods to infer biological activities</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/omnipath.html">Omnipath: intra- &amp; intercellular signaling knowledge</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/networkx.html">NetworkX: Network Analysis in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interoperability/steinerpy.html">SteinerPy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/annnet.html">AnnNet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/cvxpy.html">CVXPY: Convex optimization, for everyone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/picos.html">PICOS: A Python interface to conic optimization solvers</a></li>
@@ -824,7 +825,7 @@
     <tr>
       <th>active reactions</th>
       <td>51.000000</td>
-      <td>47.000000</td>
+      <td>48.000000</td>
     </tr>
   </tbody>
 </table>
@@ -940,24 +941,18 @@
     </tr>
     <tr>
       <th>10</th>
-      <td>PYK</td>
-      <td>True</td>
-      <td>False</td>
-    </tr>
-    <tr>
-      <th>11</th>
       <td>SUCDi</td>
       <td>True</td>
       <td>False</td>
     </tr>
     <tr>
-      <th>12</th>
+      <th>11</th>
       <td>SUCOAS</td>
       <td>True</td>
       <td>False</td>
     </tr>
     <tr>
-      <th>13</th>
+      <th>12</th>
       <td>THD2</td>
       <td>True</td>
       <td>False</td>
@@ -1019,19 +1014,19 @@
       <th>glucose aerobic</th>
       <td>0.749352</td>
       <td>0.749352</td>
-      <td>48</td>
+      <td>51</td>
     </tr>
     <tr>
       <th>acetate aerobic</th>
       <td>0.156005</td>
       <td>0.156005</td>
-      <td>49</td>
+      <td>53</td>
     </tr>
     <tr>
       <th>glucose anaerobic</th>
       <td>0.190497</td>
       <td>0.190497</td>
-      <td>47</td>
+      <td>48</td>
     </tr>
   </tbody>
 </table>
@@ -1101,15 +1096,15 @@
   <tbody>
     <tr>
       <th>shared core</th>
-      <td>31</td>
+      <td>36</td>
     </tr>
     <tr>
       <th>partially shared</th>
-      <td>21</td>
+      <td>19</td>
     </tr>
     <tr>
       <th>context-specific</th>
-      <td>9</td>
+      <td>6</td>
     </tr>
   </tbody>
 </table>
@@ -1157,10 +1152,10 @@
   <tbody>
     <tr>
       <th>0</th>
-      <td>context-specific</td>
-      <td>glucose anaerobic</td>
-      <td>4</td>
-      <td>ACALD, ALCD2x, ETOHt2r, EX_etoh_e</td>
+      <td>shared core</td>
+      <td>glucose aerobic, acetate aerobic, glucose anae...</td>
+      <td>36</td>
+      <td>ACALD, ACONTa, ACONTb, ALCD2x, ATPM, ATPS4r</td>
     </tr>
     <tr>
       <th>1</th>
@@ -1171,31 +1166,31 @@
     </tr>
     <tr>
       <th>2</th>
-      <td>shared core</td>
-      <td>glucose aerobic, acetate aerobic, glucose anae...</td>
-      <td>31</td>
-      <td>ACONTa, ACONTb, ATPM, ATPS4r, Biomass_Ecoli_co...</td>
+      <td>partially shared</td>
+      <td>glucose aerobic, acetate aerobic</td>
+      <td>11</td>
+      <td>AKGDH, CYTBD, EX_o2_e, FUM, ICL, MALS</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>partially shared</td>
-      <td>glucose aerobic, acetate aerobic</td>
-      <td>9</td>
-      <td>AKGDH, CYTBD, EX_o2_e, FUM, MDH, NADH16</td>
+      <td>context-specific</td>
+      <td>glucose anaerobic</td>
+      <td>4</td>
+      <td>EX_for_e, FORti, PFL, PPC</td>
     </tr>
     <tr>
       <th>4</th>
       <td>partially shared</td>
       <td>glucose aerobic, glucose anaerobic</td>
-      <td>8</td>
-      <td>EX_for_e, EX_glc__D_e, FORti, GLCpts, PFK, PFL</td>
+      <td>4</td>
+      <td>EX_glc__D_e, GLCpts, PFK, THD2</td>
     </tr>
     <tr>
       <th>5</th>
       <td>context-specific</td>
       <td>acetate aerobic</td>
-      <td>5</td>
-      <td>FBP, ICL, MALS, NADTRHD, PPCK</td>
+      <td>2</td>
+      <td>FBP, PPCK</td>
     </tr>
   </tbody>
 </table>
@@ -1307,7 +1302,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/6fc6e93ec47c33a60ac903cb9322859fd4d8ca27558cdeb9cf4cc7bf470d86cb.svg" src="../../_images/6fc6e93ec47c33a60ac903cb9322859fd4d8ca27558cdeb9cf4cc7bf470d86cb.svg" />
+<img alt="../../_images/721a2e6077b6ccb0bd2f3d6e48aecfe1f59845c7859415f98165f7ab7686aaa5.svg" src="../../_images/721a2e6077b6ccb0bd2f3d6e48aecfe1f59845c7859415f98165f7ab7686aaa5.svg" />
 </div>
 </div>
 </section>
@@ -1462,8 +1457,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1489,7 +1484,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

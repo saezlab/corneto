@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -35,10 +35,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=53e23fa6" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -65,8 +65,8 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'guide/signaling/phonemes';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://corneto.org/switcher.json?ts=1794339390';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://corneto.org/switcher.json?ts=1797108869';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'stable';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
@@ -445,6 +445,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/decoupler.html">Decoupler: Ensemble of methods to infer biological activities</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/omnipath.html">Omnipath: intra- &amp; intercellular signaling knowledge</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/networkx.html">NetworkX: Network Analysis in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interoperability/steinerpy.html">SteinerPy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/annnet.html">AnnNet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/cvxpy.html">CVXPY: Convex optimization, for everyone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interoperability/picos.html">PICOS: A Python interface to conic optimization solvers</a></li>
@@ -585,9 +586,7 @@
 <h2>Computing scores from differential results<a class="headerlink" href="#computing-scores-from-differential-results" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">compute_phonemes_scores</span></code> starts from</p>
 <div class="math notranslate nohighlight">
-\[
-r_v = \log_2\left(\frac{p_v}{p_{\mathrm{threshold}}}\right).
-\]</div>
+\[r_v = \log_2\left(\frac{p_v}{p_{\mathrm{threshold}}}\right).\]</div>
 <p>Sites satisfying the selected evidence criteria receive <span class="math notranslate nohighlight">\(-|r_v|\)</span>, rewarding inclusion. Other measured sites receive <span class="math notranslate nohighlight">\(+|r_v|\)</span>, penalizing inclusion. By default, positive and negative scores are scaled separately to <span class="math notranslate nohighlight">\([0,1]\)</span> and <span class="math notranslate nohighlight">\([-1,0]\)</span>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -652,7 +651,7 @@ r_v = \log_2\left(\frac{p_v}{p_{\mathrm{threshold}}}\right).
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/f17045def8f5abc4df486b6b50da28ec8bf6a7776ad1464cea1f2cd7b563755f.svg" src="../../_images/f17045def8f5abc4df486b6b50da28ec8bf6a7776ad1464cea1f2cd7b563755f.svg" />
+<img alt="../../_images/9cbacf59c10064ccebbab8bf315466793c914ee7a856d9dbfc29e3036dd10270.svg" src="../../_images/9cbacf59c10064ccebbab8bf315466793c914ee7a856d9dbfc29e3036dd10270.svg" />
 </div>
 </div>
 <p>Interaction costs control which explanation is preferred. Here, the two-edge route through <code class="docutils literal notranslate"><span class="pre">MAP2K1</span></code> costs <code class="docutils literal notranslate"><span class="pre">0.8</span></code>, whereas the three-edge route through <code class="docutils literal notranslate"><span class="pre">SHC1</span></code> and <code class="docutils literal notranslate"><span class="pre">GRB2</span></code> costs <code class="docutils literal notranslate"><span class="pre">0.3</span></code>. The supported phosphosite has score <code class="docutils literal notranslate"><span class="pre">-1.0</span></code>, so the cheaper route remains worthwhile.</p>
@@ -741,7 +740,7 @@ Selected interactions: [('EGFR', 'SHC1'), ('SHC1', 'GRB2'), ('GRB2', 'ERK1_S123'
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/527e776816ef3c9d213ee6e0b24dc99bc20fabe26efb83a0c49cd9a2fe2c3702.svg" src="../../_images/527e776816ef3c9d213ee6e0b24dc99bc20fabe26efb83a0c49cd9a2fe2c3702.svg" />
+<img alt="../../_images/584316bd1a47a4a658c404ac50a819d32a83a9aed36368ad601f069f799acc31.svg" src="../../_images/584316bd1a47a4a658c404ac50a819d32a83a9aed36368ad601f069f799acc31.svg" />
 </div>
 </div>
 </section>
@@ -868,7 +867,7 @@ Selected interactions: [('EGFR', 'SHC1'), ('SHC1', 'GRB2'), ('GRB2', 'ERK1_S123'
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/ae725356af3dacff928d2a783a30f22382b87f17b772a485c31642797eba6767.svg" src="../../_images/ae725356af3dacff928d2a783a30f22382b87f17b772a485c31642797eba6767.svg" />
+<img alt="../../_images/2bb5da100e02f6b5b3f767f03e99d7a001251c201c3c07b1ac49bfc604487ec2.svg" src="../../_images/2bb5da100e02f6b5b3f767f03e99d7a001251c201c3c07b1ac49bfc604487ec2.svg" />
 </div>
 </div>
 <p>Blue interactions are used in <code class="docutils literal notranslate"><span class="pre">control</span></code>, orange interactions in <code class="docutils literal notranslate"><span class="pre">treated</span></code>, and purple interactions would be shared.</p>
@@ -880,10 +879,8 @@ Selected interactions: [('EGFR', 'SHC1'), ('SHC1', 'GRB2'), ('GRB2', 'ERK1_S123'
 <p>This section explains how CORNETO represents the biological problem. It is not needed for routine analysis.</p>
 <p>For retained PKN edges, let <span class="math notranslate nohighlight">\(Z_{ec}\)</span> indicate whether edge <span class="math notranslate nohighlight">\(e\)</span> is selected in condition <span class="math notranslate nohighlight">\(c\)</span>, and let <span class="math notranslate nohighlight">\(X_{vc}\)</span> indicate whether vertex <span class="math notranslate nohighlight">\(v\)</span> is selected. CORNETO minimizes</p>
 <div class="math notranslate nohighlight">
-\[
-\sum_{v,c} s_{vc}X_{vc} + \sum_e c_eY_e,
-\qquad Y_e = \bigvee_c Z_{ec}.
-\]</div>
+\[\sum_{v,c} s_{vc}X_{vc} + \sum_e c_eY_e,
+\qquad Y_e = \bigvee_c Z_{ec}.\]</div>
 <p>Here, <span class="math notranslate nohighlight">\(s_{vc}\)</span> is the phosphosite score, <span class="math notranslate nohighlight">\(c_e\)</span> is the interaction cost, and <span class="math notranslate nohighlight">\(Y_e\)</span> records whether an interaction is used by at least one condition.</p>
 <p>CORNETO implements connectivity with a nonnegative conserved flow. Condition-specific boundary interactions inject flow at perturbation targets and extract it at measured phosphosites. These are mathematical devices: they are not PKN interactions and do not appear in <code class="docutils literal notranslate"><span class="pre">edge_selected</span></code>, <code class="docutils literal notranslate"><span class="pre">edge_selected_any</span></code>, or the edge-cost term.</p>
 <p>Sparse incidence matrices connect selected interactions to their endpoint vertices. Layer variables exclude directed cycles while allowing convergent signaling, so an inferred node may have more than one parent. Constraints are constructed as vectorized matrix expressions.</p>
@@ -1028,8 +1025,8 @@ Selected interactions: [('EGFR', 'SHC1'), ('SHC1', 'GRB2'), ('GRB2', 'ERK1_S123'
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1055,7 +1052,7 @@ Selected interactions: [('EGFR', 'SHC1'), ('SHC1', 'GRB2'), ('GRB2', 'ERK1_S123'
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
