@@ -14,6 +14,7 @@ liana
 decoupler.ipynb
 omnipath.ipynb
 networkx.ipynb
+steinerpy.md
 annnet.md
 cvxpy.ipynb
 picos.ipynb
