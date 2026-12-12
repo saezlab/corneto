@@ -2,6 +2,7 @@
 
 from collections import defaultdict, deque
 from collections.abc import Mapping
+from copy import copy
 from typing import Any, List, Literal, Optional, Union
 
 import numpy as np
@@ -215,18 +216,26 @@ def solve_steiner_tree(
         except ImportError as exc:
             raise ImportError("SteinerPy is required; install it with 'pip install corneto[steinerpy]'.") from exc
 
-        from corneto.contrib.networkx import corneto_graph_to_networkx
+        from corneto.contrib.networkx import _export_networkx
 
-        network = corneto_graph_to_networkx(graph, copy_attributes=False)
-        network.add_nodes_from(graph.V)
-        for u, v in network.edges:
-            key = (u, v) if directed else frozenset((u, v))
-            network[u][v]["weight"] = costs.get(edge_indices[key], 1.0)
-        problem = Problem(network, terminals=terminals, **({"root": root} if directed else {}))
+        vertices = tuple(graph.V)
+        vertex_ids = {vertex: index for index, vertex in enumerate(vertices)}
+        network = _export_networkx(graph, copy_attributes=False, vertex_ids=vertex_ids, edge_weights=costs)
+        problem = Problem(
+            network,
+            terminals=[vertex_ids[terminal] for terminal in terminals],
+            **({"root": vertex_ids[root]} if directed else {}),
+        )
         result = problem.get_solution(solver="highs" if solver is None else solver, **(solver_kwargs or {}))
         if not np.isfinite(result.objective):
             raise ValueError("No solution found.")
-        selected = sorted(edge_indices[(u, v) if directed else frozenset((u, v))] for u, v in result.edges)
+
+        result = copy(result)
+        result.original_selected_edges = [(vertices[u], vertices[v]) for u, v in result.edges]
+        result.selected_edges = [(vertices[u], vertices[v]) for u, v in result.selected_edges]
+        selected = sorted(
+            edge_indices[(u, v) if directed else frozenset((u, v))] for u, v in result.original_selected_edges
+        )
 
     parents = _steiner_parents(graph, selected, root, directed=directed)
     if not set(terminals).issubset(parents):

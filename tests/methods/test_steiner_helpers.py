@@ -114,6 +114,32 @@ def test_steiner_helper_accepts_tuple_vertex_labels(engine_options):
     np.testing.assert_array_equal(indices, [0])
 
 
+@pytest.mark.parametrize("edge_type", [EdgeType.UNDIRECTED, EdgeType.DIRECTED])
+@pytest.mark.parametrize("none_on_path", [False, True], ids=["isolate", "intermediate"])
+def test_steinerpy_restores_corneto_labels_after_indexed_export(edge_type, none_on_path):
+    pytest.importorskip("steinerpy")
+    graph = Graph()
+    graph.add_vertex(None)
+    root, terminal = ("source", 1), ("target", 2)
+    intermediate = None if none_on_path else "middle"
+    graph.add_edge([root], [intermediate], type=edge_type)
+    graph.add_edge([intermediate], [terminal], type=edge_type)
+    graph.add_edge([root], [terminal], type=edge_type)
+
+    indices, result = solve_steiner_tree(
+        graph, terminals=[terminal], root_vertex=root, edge_costs={2: 8}, engine="steinerpy"
+    )
+
+    np.testing.assert_array_equal(indices, [0, 1])
+    assert result.objective == pytest.approx(2)
+    expected_edges = {(root, intermediate), (intermediate, terminal)}
+    assert {frozenset(edge) for edge in result.edges} == {frozenset(edge) for edge in expected_edges}
+    assert all(vertex in graph.V for edge in result.selected_edges for vertex in edge)
+    if edge_type == EdgeType.DIRECTED:
+        assert set(result.edges) == expected_edges
+        assert set(result.selected_edges) == set(result.edges)
+
+
 @pytest.mark.parametrize("engine", ["corneto", "steinerpy"])
 def test_steiner_helper_single_vertex_needs_no_solver(engine, monkeypatch):
     monkeypatch.setitem(sys.modules, "steinerpy", None)
@@ -214,13 +240,13 @@ def test_steinerpy_helper_forwards_heuristic_option():
 
 @pytest.mark.parametrize(
     ("objective", "edges"),
-    [(np.inf, [("A", "D")]), (1, [("A", "B")])],
+    [(np.inf, [(0, 3)]), (1, [(0, 1)])],
     ids=["no-incumbent", "disconnected-incumbent"],
 )
 def test_steinerpy_helper_rejects_unusable_solution(monkeypatch, objective, edges):
     pytest.importorskip("networkx")
     problem = Mock()
-    problem.get_solution.return_value = SimpleNamespace(objective=objective, edges=edges)
+    problem.get_solution.return_value = SimpleNamespace(objective=objective, edges=edges, selected_edges=edges)
     monkeypatch.setitem(sys.modules, "steinerpy", SimpleNamespace(Problem=Mock(return_value=problem)))
     with pytest.raises(ValueError, match="No solution"):
         solve_steiner_tree(_graph(EdgeType.UNDIRECTED), terminals=["A", "D"], engine="steinerpy")

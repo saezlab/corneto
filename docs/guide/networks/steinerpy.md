@@ -23,9 +23,10 @@ tree = graph.edge_subgraph(edges)  # Original edges 0 and 1.
 
 Returns original edge indices and the native solver result. Set `engine="corneto"`
 (the default) to use CORNETO's flow formulation with the same inputs.
-The returned indices describe a tree spanning the required vertices. CORNETO
-enforces a rooted tree in its model. A native SteinerPy result may also include
-redundant edges, for example when some edges have zero cost.
+The returned indices describe a tree spanning the required vertices. Edges in
+the SteinerPy result use the original CORNETO vertex labels. CORNETO enforces a
+rooted tree in its model. A native SteinerPy result may also include redundant
+edges, for example when some edges have zero cost.
 
 Requires a simple directed or undirected graph and finite nonnegative costs.
 Missing costs default to 1; graph weight attributes are ignored. Directed graphs

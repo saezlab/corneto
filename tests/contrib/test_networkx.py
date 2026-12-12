@@ -130,6 +130,18 @@ def test_import_preserves_multiedges_and_tuple_nodes_without_mutating_source(imp
     assert list(graph.edges(data=True, keys=True)) == before
 
 
+def test_undirected_round_trip_preserves_endpoint_attributes():
+    graph = Graph()
+    graph.add_vertex("b")
+    graph.add_edge({"a": 2}, {"b": 3}, type=EdgeType.UNDIRECTED)
+    exported = corneto_graph_to_networkx(graph)
+    assert list(exported.edges) == [("b", "a")]
+
+    converted = networkx_to_corneto_graph(exported)
+
+    assert converted.to_dict() == graph.to_dict()
+
+
 def test_failed_import_leaves_source_edge_data_untouched(monkeypatch):
     graph = nx.DiGraph()
     graph.add_edge("a", "b", weight=2)
