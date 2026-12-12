@@ -601,24 +601,10 @@ class Graph(BaseGraph):
 
     @staticmethod
     def from_networkx(G: Union[NxGraph, NxDiGraph]):
-        """Create graph from NetworkX graph.
+        """Create a CORNETO graph from a NetworkX graph."""
+        from corneto.contrib.networkx import networkx_to_corneto_graph
 
-        Args:
-            G: NetworkX graph instance
-
-        Returns:
-            Graph instance with equivalent structure
-        """
-        Gc = Graph()
-        is_directed = G.is_directed()
-        for edge in G.edges():
-            e_data = G.get_edge_data(edge[0], edge[1], default=dict())
-            if is_directed:
-                e_data[Attr.EDGE_TYPE.value] = EdgeType.DIRECTED.value
-            else:
-                e_data[Attr.EDGE_TYPE.value] = EdgeType.UNDIRECTED.value
-            Gc.add_edge(edge[0], edge[1], **e_data)
-        return Gc
+        return networkx_to_corneto_graph(G)
 
     def save_json(
         self,

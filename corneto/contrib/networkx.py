@@ -1,45 +1,11 @@
-"""This module enables conversion between Corneto and NetworkX graph representations.
+"""Convert graphs between CORNETO and the optional NetworkX library."""
 
-It offers functions to transform Corneto graphs to NetworkX graphs and back,
-and a class that interfaces with NetworkX to utilize its features directly on
-Corneto graphs through transparent conversions.
-
-The module employs lazy loading for NetworkX, optimizing load times and memory
-when NetworkX is not immediately needed.
-
-Functions:
-    corneto_graph_to_networkx(G, skip_unsupported_edges=False):
-        Converts a Corneto graph to a NetworkX graph, supporting directed and
-        undirected edges, with an option to skip unsupported edge types.
-    networkx_to_corneto_graph(G):
-        Converts a NetworkX graph to a Corneto graph, maintaining edge data.
-
-Classes:
-    NetworkXWrapper:
-        Wraps NetworkX, providing dynamic access to attributes and methods.
-        Automatically converts Corneto graphs for NetworkX methods, allowing
-        seamless integration.
-
-Example Usage:
-    # Convert Corneto graph to NetworkX
-    G_corneto = cn.Graph()
-    G_corneto.add_edge(1, 2)
-    G_networkx = corneto_graph_to_networkx(G_corneto)
-
-    # Use NetworkX function on a Corneto graph via the wrapper
-    networkx.shortest_path(corneto_graph_to_networkx(G_corneto), source=1, target=2)
-
-Note:
-    Assumes 'corneto' library availability with specific structure. Designed for
-    basic edge types; does not support hybrid or hypergraphs unless skipped.
-"""
-
+from functools import wraps
 from typing import Callable, Optional, Union
 
-import corneto as cn
 from corneto._types import NxDiGraph, NxGraph
-from corneto.graph import BaseGraph
-from corneto.utils import Attr, import_optional_module
+from corneto.graph import Attr, BaseGraph, EdgeType, Graph
+from corneto.utils import import_optional_module
 
 
 def corneto_graph_to_networkx(
@@ -48,100 +14,105 @@ def corneto_graph_to_networkx(
     graph_class: Optional[Callable] = None,
     copy_attributes: bool = True,
 ):
-    """Convert a CORNETO graph to a NetworkX graph."""
+    """Convert a CORNETO graph to a NetworkX graph.
+
+    By default the output matches the edge direction and uses a multigraph
+    when edges share endpoints. Multigraph keys are original CORNETO edge
+    indices. An explicit ``graph_class`` projects edges onto that class's
+    direction, using stored endpoint order for a directed output. A simple
+    output rejects parallel edges.
+
+    Hyperedges and boundary edges are rejected unless
+    ``skip_unsupported_edges`` is true, in which case they are omitted whole.
+    Vertex labels must be valid NetworkX nodes. With ``copy_attributes``,
+    graph, vertex and edge attribute dictionaries are shallow-copied.
+    """
     nx = import_optional_module("networkx")
+    edges = []
+    edge_types = set()
+    for index, (source, target) in G.edges():
+        if len(source) != 1 or len(target) != 1:
+            if skip_unsupported_edges:
+                continue
+            raise ValueError(f"Edge {index} has {len(source)} source and {len(target)} target vertices.")
+        edges.append((index, next(iter(source)), next(iter(target))))
+        if graph_class is None:
+            edge_types.add(G.get_attr_edge(index).get_attr(Attr.EDGE_TYPE))
+
     if graph_class is not None:
         Gx = graph_class()
     else:
-        gtype = None
-        for attr in G.get_attr_edges():
-            etype = attr.get_attr(Attr.EDGE_TYPE)
-            if gtype is None:
-                gtype = etype
-            else:
-                if etype != gtype:
-                    raise ValueError(
-                        "Hybrid graphs are not supported by NetworkX. "
-                        "Please provide `graph_class` as either nx.Graph or nx.DiGraph."
-                    )
-        if gtype == cn.EdgeType.DIRECTED:
-            Gx = nx.DiGraph()
+        if len(edge_types) > 1:
+            raise ValueError("Mixed edge directions require an explicit NetworkX graph_class projection.")
+        edge_type = next(iter(edge_types), G._default_edge_type)
+        Gx = nx.DiGraph() if edge_type == EdgeType.DIRECTED else nx.Graph()
+
+    directed = Gx.is_directed()
+    endpoints = {(source, target) if directed else frozenset((source, target)) for _, source, target in edges}
+    if len(endpoints) != len(edges) and not Gx.is_multigraph():
+        if graph_class is not None:
+            raise ValueError("The requested NetworkX graph class would merge parallel edges. Use a multigraph.")
+        Gx = nx.MultiDiGraph() if directed else nx.MultiGraph()
+
+    vertices = G.V
+    if None in vertices:
+        raise ValueError("NetworkX does not support None as a node label.")
+    Gx.add_nodes_from(vertices)
+    if copy_attributes:
+        Gx.graph.update(G.get_graph_attributes())
+        for vertex in vertices:
+            Gx.nodes[vertex].update(G.get_attr_vertex(vertex))
+
+    multigraph = Gx.is_multigraph()
+    for index, source, target in edges:
+        if multigraph:
+            Gx.add_edge(source, target, key=index)
+            edge_key = (source, target, index)
         else:
-            Gx = nx.Graph()
-    for i, (source, target) in G.edges():
-        source_vertex, target_vertex = None, None
-        if source:
-            source = list(source)
-            source_vertex = source[0]
-            if len(source) > 1 and not skip_unsupported_edges:
-                raise ValueError(f"Edge {i} has {len(source)} source vertices")
-        if target:
-            target = list(target)
-            target_vertex = target[0]
-            if len(target) > 1 and not skip_unsupported_edges:
-                raise ValueError(f"Edge {i} has {len(source)} source vertices")
-        props = dict()
+            Gx.add_edge(source, target)
+            edge_key = (source, target)
         if copy_attributes:
-            props = G.get_attr_edge(i)
-        if source_vertex is not None and target_vertex is not None:
-            Gx.add_edge(source_vertex, target_vertex, **props)
+            Gx.edges[edge_key].update(G.get_attr_edge(index))
     return Gx
 
 
 def networkx_to_corneto_graph(G: Union[NxGraph, NxDiGraph]):
-    """Converts a NetworkX graph to a Corneto graph.
-
-    Args:
-        G (Union[NxGraph, NxDiGraph]): The NetworkX graph to convert.
-
-    Returns:
-        cn.Graph: A Corneto graph.
-    """
-    from corneto.graph import Graph
-
-    Gc = Graph()
-    edge_type = cn.EdgeType.DIRECTED if G.is_directed() else cn.EdgeType.UNDIRECTED
-    for edge in G.edges():
-        e_data = G.get_edge_data(edge[0], edge[1], default=dict())
-        e_data[Attr.EDGE_TYPE] = edge_type
-        Gc.add_edge(edge[0], edge[1], **e_data)
-    # Also add node attributes
-    for node, data in G.nodes(data=True):
-        Gc.add_vertex(node, **data)
+    """Convert a NetworkX graph, shallow-copying its attribute dictionaries."""
+    edge_type = EdgeType.DIRECTED if G.is_directed() else EdgeType.UNDIRECTED
+    Gc = Graph(default_edge_type=edge_type)
+    Gc.get_graph_attributes().update(G.graph)
+    for vertex, attributes in G.nodes(data=True):
+        Gc.add_vertex(vertex)
+        Gc.get_attr_vertex(vertex).update(attributes)
+    for source, target, attributes in G.edges(data=True):
+        index = Gc.add_edge([source], [target], type=edge_type)
+        edge_attributes = Gc.get_attr_edge(index)
+        edge_attributes.update(attributes)
+        edge_attributes.set_attr(Attr.EDGE_TYPE, edge_type)
     return Gc
 
 
 class NetworkXWrapper:
-    """Wrapper class to interface between NetworkX and Corneto graph types.
-
-    This class dynamically imports NetworkX when needed and converts Corneto graph arguments
-    to NetworkX graphs for function calls.
-    """
+    """Call NetworkX functions on converted snapshots of CORNETO graphs."""
 
     def __init__(self):
-        """Initializes the NetworkX wrapper."""
         self.networkx = None
 
     def __getattr__(self, name):
-        """Dynamically handles attribute accesses and method calls on the NetworkX module.
-
-        Args:
-            name (str): The attribute name to fetch from NetworkX.
-
-        Returns:
-            Any: The attribute or wrapped method from the NetworkX library.
-        """
+        """Load a NetworkX attribute and adapt direct graph arguments for callables."""
         if self.networkx is None:
             self.networkx = import_optional_module("networkx")
         original_attr = getattr(self.networkx, name)
-
         if callable(original_attr):
 
+            @wraps(original_attr)
             def wrapped(*args, **kwargs):
-                # Convert all corneto graph arguments to networkx graphs
                 new_args = [(corneto_graph_to_networkx(arg) if isinstance(arg, BaseGraph) else arg) for arg in args]
-                # Call the original NetworkX function with the possibly converted arguments
-                return original_attr(*new_args, **kwargs)
+                new_kwargs = {
+                    key: corneto_graph_to_networkx(value) if isinstance(value, BaseGraph) else value
+                    for key, value in kwargs.items()
+                }
+                return original_attr(*new_args, **new_kwargs)
 
             return wrapped
         return original_attr
